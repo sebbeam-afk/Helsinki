@@ -26,6 +26,16 @@ const removedStationCoordinates: Array<[number, number]> = [
     [60.1921795, 24.9611245], // Vallgårds bibliotek / Vallilan kirjasto
     [60.167472, 24.951921], // Salutorget / Kauppatori
     [60.1836365, 24.952523], // Björnparken / Karhupuisto
+    [60.1627935, 24.939119], // Stora Robertsgatan / Iso Roobertinkatu
+    [60.161023, 24.947501], // Skarpskyttegatan / Tarkk'ampujankatu
+    [60.173434, 24.9493605], // Kajsaniemiparken / Kaisaniemenpuisto
+    [60.185793, 24.979447], // Fiskehamnen/Leogatan / Kalasatama/Leonkatu
+    [60.200669, 24.963969], // Nylandersparken / Nylanderinpuisto
+    [60.204073, 24.8957035], // Brånakärrsvägen / Kytösuontie
+    [60.195683, 24.87341], // Tegelbacken / Tiilimäki
+    [60.19506766666666, 24.902261], // Granvägen / Kuusitie
+    [60.1929765, 24.9437775], // Kotkagatan / Kotkankatu
+    [60.196758, 24.9287665], // Löneboställsporten / Palkkatilanportti
 ];
 
 function filterRemovedStations(stations: CustomStation[]): CustomStation[] {
@@ -50,7 +60,7 @@ export async function initializeHelsinkiProject(): Promise<void> {
     if (
         helsinkiDataInitialized.get() &&
         mapGeoJSON.get() !== null &&
-        stations.length === 110
+        stations.length === 100
     ) {
         return;
     }
@@ -77,9 +87,9 @@ export async function initializeHelsinkiProject(): Promise<void> {
     }
 
     stations = filterRemovedStations(sourceStations);
-    if (stations.length !== 110) {
+    if (stations.length !== 100) {
         throw new Error(
-            `Expected 110 Helsinki stations after the additional removals, received ${stations.length}`,
+            `Expected 100 Helsinki stations after the additional removals, received ${stations.length}`,
         );
     }
 
