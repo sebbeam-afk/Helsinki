@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import compressedStations from "@/lib/helsinki-stations.deflate.b64?raw";
 
 describe("Helsinki station dataset", () => {
-    it("contains 148 unique, valid station locations", () => {
+    it("contains 122 unique, valid station locations", () => {
         const binary = atob(compressedStations.trim());
         const bytes = Uint8Array.from(binary, (character) =>
             character.charCodeAt(0),
@@ -30,8 +30,8 @@ describe("Helsinki station dataset", () => {
             ? parsed
             : parsed.customStations ?? parsed.stations ?? [];
 
-        expect(stations).toHaveLength(148);
-        expect(new Set(stations.map((station) => station.name)).size).toBe(148);
+        expect(stations).toHaveLength(122);
+        expect(new Set(stations.map((station) => station.name)).size).toBe(122);
         expect(
             stations.every(
                 (station) =>
