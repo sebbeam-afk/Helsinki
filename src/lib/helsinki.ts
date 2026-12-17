@@ -36,6 +36,10 @@ const removedStationCoordinates: Array<[number, number]> = [
     [60.19506766666666, 24.902261], // Granvägen / Kuusitie
     [60.1929765, 24.9437775], // Kotkagatan / Kotkankatu
     [60.196758, 24.9287665], // Löneboställsporten / Palkkatilanportti
+    [60.161442, 24.924773], // Sandviken / Hietalahti
+    [60.158222, 24.94525], // Kaptensgatan / Kapteeninkatu
+    [60.1690075, 24.9501665], // Senatstorget / Senaatintori
+    [60.170346, 24.937787], // Glaspalatset / Lasipalatsi
 ];
 
 function filterRemovedStations(stations: CustomStation[]): CustomStation[] {
@@ -49,8 +53,35 @@ function filterRemovedStations(stations: CustomStation[]): CustomStation[] {
     );
 }
 
+const additionalStations: CustomStation[] = [
+    {
+        id: "extra-herttoniemi-metro",
+        name: "Hertonäs metrostation / Herttoniemen metroasema",
+        lat: 60.19457,
+        lng: 25.03023,
+    },
+    {
+        id: "extra-keilaniemi-metro",
+        name: "Kägeluddens metrostation / Keilaniemen metroasema",
+        lat: 60.17565,
+        lng: 24.82948,
+    },
+    {
+        id: "extra-oulunkyla-rail",
+        name: "Åggelby tågstation / Oulunkylän rautatieasema",
+        lat: 60.2281,
+        lng: 24.96648,
+    },
+    {
+        id: "extra-huopalahti-rail",
+        name: "Hoplax tågstation / Huopalahden rautatieasema",
+        lat: 60.21834,
+        lng: 24.8935,
+    },
+];
+
 /**
- * Loads the curated HSL zone A station list and constructs the Helsinki
+ * Loads the curated Helsinki station list and constructs the Helsinki
  * play-area polygon from the full 400 m buffer around each remaining station.
  * Runtime duplicate merging is disabled because it is not appropriate for
  * this curated dataset.
@@ -86,10 +117,10 @@ export async function initializeHelsinkiProject(): Promise<void> {
         );
     }
 
-    stations = filterRemovedStations(sourceStations);
+    stations = [...filterRemovedStations(sourceStations), ...additionalStations];
     if (stations.length !== 100) {
         throw new Error(
-            `Expected 100 Helsinki stations after the additional removals, received ${stations.length}`,
+            `Expected 100 Helsinki stations after removals and additions, received ${stations.length}`,
         );
     }
 
