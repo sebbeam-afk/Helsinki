@@ -23,7 +23,8 @@ export async function initializeHelsinkiProject(): Promise<void> {
     if (helsinkiDataInitialized.get() && mapGeoJSON.get() !== null) return;
 
     let stations = customStations.get();
-    if (!helsinkiDataInitialized.get() || stations.length === 0) {
+    // Reload when an existing browser still has the previous 148-station set.
+    if (!helsinkiDataInitialized.get() || stations.length !== 122) {
         const binary = atob(compressedStations.trim());
         const bytes = Uint8Array.from(binary, (character) =>
             character.charCodeAt(0),
@@ -39,9 +40,9 @@ export async function initializeHelsinkiProject(): Promise<void> {
             ? parsed
             : parsed.customStations ?? parsed.stations ?? [];
 
-        if (stations.length !== 148) {
+        if (stations.length !== 122) {
             throw new Error(
-                `Expected 148 curated Helsinki stations, received ${stations.length}`,
+                `Expected 122 curated Helsinki stations, received ${stations.length}`,
             );
         }
 
